@@ -13,12 +13,12 @@ const couples = TEST
 const people = couples.flat();
 const spouse = {};
 for (const [a, b] of couples) { spouse[a] = b; spouse[b] = a; }
-// Couple 2 already bought gifts for couples 3 and 4.
-const prebought = couples[1];
-const preboughtFor = [...couples[2], ...couples[3]];
+// Amanda already bought for Garrett, so that pair is fixed. Chase can draw anyone but Amanda.
+const fixed = { [couples[1][0]]: couples[3][0] };
+const prebought = Object.keys(fixed);
 
 const ok = (g, r) =>
-  g !== r && spouse[g] !== r && (!prebought.includes(g) || preboughtFor.includes(r));
+  g !== r && spouse[g] !== r && (!(g in fixed) || fixed[g] === r);
 
 function permutations(a) {
   if (a.length <= 1) return [a];

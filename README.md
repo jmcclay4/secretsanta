@@ -5,9 +5,10 @@ A blind Secret Santa for four couples. Each person types their secret code into 
 ## Rules of the draw
 
 - Nobody draws themselves or their spouse.
-- Amanda and Chase already bought gifts, so they only draw from Christian, Shelby, Garrett and Olivia.
+- Amanda already bought for Garrett, so that pair is fixed.
+- Chase can draw anyone but Amanda.
 
-1,888 draws fit those rules. `draw.js` picked one at random and never printed it.
+792 draws fit those rules. `draw.js` picked one at random and never printed it.
 
 ## How it stays secret
 
